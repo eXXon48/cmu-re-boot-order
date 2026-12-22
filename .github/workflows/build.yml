@@ -20,6 +20,10 @@ jobs:
           persist-credentials: false
       - name: Manifest and payload checks
         run: sh test/run.sh
+      - name: Bluetooth service id wrapper (host test, ARM build, ELF checks)
+        run: |
+          python3 -m pip install --user ziglang==0.14.1
+          ZIG="python3 -m ziglang" sh tools/build-btids.sh
 
   release:
     needs: check
@@ -61,6 +65,11 @@ jobs:
         run: |
           rustup toolchain install
           cargo build --release --offline --bin rvp-pack
+
+      - name: Bluetooth service id wrapper build
+        run: |
+          python3 -m pip install --user ziglang==0.14.1
+          ZIG="python3 -m ziglang" sh tools/build-btids.sh
 
       - name: Pack Revised Store package
         run: |
