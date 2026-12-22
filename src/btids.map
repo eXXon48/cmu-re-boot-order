@@ -1,0 +1,6 @@
+{
+  global:
+    BCA_GetServiceId;
+  local:
+    *;
+};

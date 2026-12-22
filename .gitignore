@@ -2,3 +2,4 @@
 /dist/
 *.rvp
 *.sha256
+/build/

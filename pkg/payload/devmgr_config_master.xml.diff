@@ -1,0 +1,11 @@
+--- a/devmgr_config_master.xml
++++ b/devmgr_config_master.xml
+@@ -235,7 +235,7 @@
+ <!-- "BT support" -->
+ <config><name>bBTSupport</name><value>TRUE</value></config>
+ <!-- BT Lib path" -->
+-<config><name>acBTLibPath</name><value>/jci/lib/libjcibcacomm.so</value></config>
++<config><name>acBTLibPath</name><value>/data_persist/cmu-re/pkg/cmu-re-boot-order/lib/libcmure-btids.so</value></config>
+ <!-- USB Lib path" -->
+ <config><name>acUSBLibPath</name><value>/jci/lib/libjciusbmgrcomm.so</value></config>
+ <!-- Wifi support" -->
