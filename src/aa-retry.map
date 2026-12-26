@@ -1,0 +1,6 @@
+{
+  global:
+    aap_create_session;
+  local:
+    *;
+};
