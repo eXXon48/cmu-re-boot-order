@@ -27,8 +27,8 @@ static create_fn find(const char *lib, int mode)
     return h ? (create_fn)dlsym(h, "aap_create_session") : NULL;
 }
 
-/* cmu-re-aa-hud preloads its own wrapper of the same function, and only one LD_PRELOAD value
- * takes effect. When that package is installed, call through its wrapper. */
+/* cmu-re-aa-hud preloads its own wrapper of the same function, and the service manager keeps only
+ * the last LD_PRELOAD value. When that package is installed, call through its wrapper. */
 static create_fn next_create(void)
 {
     static create_fn next;
@@ -42,13 +42,15 @@ static create_fn next_create(void)
 __attribute__((visibility("default")))
 int aap_create_session(void *cfg, void *flags, void *callbacks, void *session)
 {
-    static int retries;
+    static int attempts;
     create_fn next = next_create();
     if (!next)
         return NO_RESPONSE;
     int rc = next(cfg, flags, callbacks, session);
-    if (rc == NO_RESPONSE && retries < RETRIES) {
-        retries++;
+    /* The wrapper of cmu-re-aa-hud may have converted the result already: count those attempts
+     * too, or the two limits add up to more than 30 s. */
+    if ((rc == NO_RESPONSE || rc == NOT_RESPONDING) && attempts < RETRIES) {
+        attempts++;
         return NOT_RESPONDING;
     }
     return rc;
