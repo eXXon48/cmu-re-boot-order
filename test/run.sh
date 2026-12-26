@@ -1,5 +1,5 @@
 #!/bin/sh
-# Package checks: every JSON parses, every manifest payload exists (except the built library)
+# Package checks: every JSON parses, every manifest payload exists (except the built libraries)
 # and every payload file is listed.
 # usage: sh test/run.sh   (needs python3)
 set -eu
@@ -8,7 +8,7 @@ python3 - <<'EOF'
 import json, os
 m = json.load(open("pkg/manifest.json"))
 assert m["name"].startswith("cmu-re-"), m["name"]
-built = {"payload/libcmure-btids.so"}  # copied in by tools/mkpkg.sh
+built = {"payload/libcmure-btids.so", "payload/libcmure-aa-retry.so"}  # copied in by tools/mkpkg.sh
 listed = {f["payload"] for f in m["files"]} - built
 for p in listed:
     assert os.path.isfile(os.path.join("pkg", p)), "missing payload " + p

@@ -111,6 +111,14 @@
     "value": "0x02",
     "reason": "run jciAAPA on the second CPU core; the first core is fully busy during boot while the second has spare time"
    }
+  },
+  {
+   "insert": {
+    "xpath": "//service[@name='jciAAPA']",
+    "position": "into",
+    "node": "<environ_var env_name=\"LD_PRELOAD\" env_value=\"/data_persist/cmu-re/pkg/cmu-re-boot-order/lib/libcmure-aa-retry.so\"/>",
+    "reason": "the Android Auto service loads a library that lets its stock retry loop handle a session request lost during start-up; without a session Android Auto cannot start until the next reboot"
+   }
   }
  ]
 }
